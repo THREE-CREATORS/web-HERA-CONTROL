@@ -2,13 +2,12 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>HERA System Pro - Control Local</title>
+    <title>HERA System Pro - Control de Servos</title>
     <style>
         :root { --amber-gold: #d9a441; --bg-dark: #14100c; --text: #f5ead2; }
         body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-dark); color: var(--text); margin: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 20px 50px; box-sizing: border-box; }
         
         .top-header {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 1.8rem;
             font-weight: 800;
             letter-spacing: 2px;
@@ -24,7 +23,6 @@
         .logo-box { flex: 0 0 250px; text-align: left; border-bottom: 2px solid var(--amber-gold); padding-bottom: 15px; }
         
         .brand-title {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 2.2rem;
             font-weight: 800;
             letter-spacing: 2px;
@@ -46,7 +44,7 @@
             box-sizing: border-box;
         }
         
-        h1 { color: var(--amber-gold); margin-top: 0; border-bottom: 1px solid var(--amber-gold); padding-bottom: 15px; font-size: 1.6rem; }
+        h1 { color: var(--amber-gold); margin-top: 0; border-bottom: 1px solid var(--amber-gold); padding-bottom: 15px; font-size: 1.4rem; }
         
         .switch-container { background: #14100c; padding: 15px; border-radius: 12px; border: 1px solid var(--amber-gold); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-around; }
         .switch { position: relative; display: inline-block; width: 60px; height: 34px; }
@@ -57,11 +55,11 @@
         input:checked + .slider:before { transform: translateX(26px); }
 
         .control-section { display: none; margin-top: 15px; border-top: 1px dashed var(--amber-gold); padding-top: 15px; }
-        .section-title { font-size: 1rem; color: var(--amber-gold); margin-bottom: 10px; font-weight: bold; letter-spacing: 1px; }
+        .section-title { font-size: 0.95rem; color: var(--amber-gold); margin-bottom: 8px; font-weight: bold; letter-spacing: 1px; }
         
-        .btn-gold { background: var(--amber-gold); color: #000; padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; margin: 5px; font-size: 1rem; transition: 0.2s; width: 110px; }
+        .servo-group { background: #14100c; border: 1px solid rgba(217,164,65,0.3); padding: 10px; border-radius: 10px; margin-bottom: 12px; }
+        .btn-gold { background: var(--amber-gold); color: #000; padding: 10px 15px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; margin: 4px; font-size: 0.9rem; width: 100px; transition: 0.2s; }
         .btn-gold:active { background: #fff; transform: scale(0.95); }
-        .btn-stop { background: #c0392b; color: #fff; padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; margin: 5px; font-size: 1rem; width: 110px; }
     </style>
 </head>
 <body>
@@ -85,21 +83,23 @@
             </div>
 
             <div id="panelManual" class="control-section">
-                <div class="section-title">CONTROL DE RUEDAS</div>
-                <div>
-                    <button class="btn-gold" onclick="enviarComando('W')">AVANZAR</button><br>
-                    <button class="btn-gold" onclick="enviarComando('A')">IZQ</button>
-                    <button class="btn-stop" onclick="enviarComando('S')">DETENER</button>
-                    <button class="btn-gold" onclick="enviarComando('D')">DER</button><br>
-                    <button class="btn-gold" onclick="enviarComando('X')">RETROCEDER</button>
+                <!-- Control Independiente de los 3 Servos -->
+                <div class="servo-group">
+                    <div class="section-title">SERVO 1 (Pin 9)</div>
+                    <button class="btn-gold" onclick="enviarComando('Q')">+ 10°</button>
+                    <button class="btn-gold" onclick="enviarComando('A')">- 10°</button>
                 </div>
 
-                <div class="section-title" style="margin-top: 20px;">CONTROL DEL BRAZO (SERVOS)</div>
-                <div>
-                    <button class="btn-gold" onclick="enviarComando('U')">SUBIR</button>
-                    <button class="btn-gold" onclick="enviarComando('J')">BAJAR</button><br>
-                    <button class="btn-gold" onclick="enviarComando('O')">ABRIR</button>
-                    <button class="btn-gold" onclick="enviarComando('C')">CERRAR</button>
+                <div class="servo-group">
+                    <div class="section-title">SERVO 2 (Pin 8)</div>
+                    <button class="btn-gold" onclick="enviarComando('W')">+ 10°</button>
+                    <button class="btn-gold" onclick="enviarComando('S')">- 10°</button>
+                </div>
+
+                <div class="servo-group">
+                    <div class="section-title">SERVO 3 (Pin 10)</div>
+                    <button class="btn-gold" onclick="enviarComando('E')">+ 10°</button>
+                    <button class="btn-gold" onclick="enviarComando('D')">- 10°</button>
                 </div>
             </div>
         </div>
